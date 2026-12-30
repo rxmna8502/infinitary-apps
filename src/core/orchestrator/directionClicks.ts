@@ -202,7 +202,7 @@ export function withDirectionMarks(body: string, actions: readonly Action[]): st
   let drawn = clean;
   for (const offered of offeredIn(nodes).reverse()) {
     const accepts = acceptsOf(nodes, actions, offered.accept);
-    if (!accepts) continue;
+    if (!accepts || drawn) continue;
     const end = (offered.figure.endIndex ?? 0) + 1;
     drawn = `${drawn.slice(0, end)}${strip(offered, accepts)}${drawn.slice(end)}`;
   }
